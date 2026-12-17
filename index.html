@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru" data-type="software" data-radius="soft" data-ground="sand" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wildbound: выживание в дикой природе в Roblox</title>
+<meta name="description" content="Wildbound: игра на выживание в Roblox: четыре биома, голод, жажда и холод, медведи, 63 сундука с добычей и рыбалка у реки.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wildbound: выживание в дикой природе в Roblox">
+<meta property="og:description" content="Четыре биома, медведи, сундуки и рыбалка. Разведи костёр и переживи ночь.">
+<meta property="og:image" content="https://daniil-topc.github.io/wildbound-site/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" type="image/png">
+<meta name="theme-color" content="#2b2216">
+<meta name="site-kind" content="gaming">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- type: the dealt pairing was Anybody / Onest; Anybody has no Cyrillic, so the display face is Unbounded
+     (wide, Cyrillic), the text face stays Onest -->
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..600&family=Onest:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #2b2216; --p-surface: #382d1e; --p-ink: #e4e2da; --p-muted: #a39a8b;
+  --p-accent: #bda38b; --p-accent-ink: #2b2216; --p-action: #bda38b; --p-action-ink: #2b2216;
+  --p-inv-bg: #bda38b; --p-inv-surface: #af9781; --p-inv-ink: #111111; --p-inv-muted: #36312c;
+  --p-inv-accent: #111111; --p-inv-accent-ink: #bda38b; --p-inv-action: #111111; --p-inv-action-ink: #bda38b;
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-text: "Onest", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.03em;
+  --ly-scale: 0.86;
+}
+</style>
+<link rel="stylesheet" href="css/page.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/giant-type-pass/moment.js">
+</head>
+<body>
+<!-- type: software (site-kind gaming)
+     deal: hero photo, nav nav-mega, close close-word, footer footer-statement, rhythm space, buttons block, mark wordmark,
+           palette walnut-tan (the first, blue-black-cornflower, clashed with the warm sunset and campfire light of the
+           game's own art and its cream-and-brown logo), type Unbounded / Onest (see the head), grounds none
+     moments: giant-type-pass in #night
+     3D: the game's objects modelled in Blender (site/blender/make_models.py), drawn by one shared WebGL context
+         (js/scenes.js): the camp in #survive, the bear in #animals, the chest in #chests, the rod and fish in #fishing -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">К содержанию</a>
+    <a class="nav__logo" href="#top">Wildbound</a>
+    <nav class="nav__links" aria-label="Главное меню">
+      <div class="nav__item">
+        <a class="nav__link" href="#survive">Механики <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Выжить</p>
+              <a href="#survive">Голод, жажда и холод<span>Пять шкал и костёр</span></a>
+              <a href="#animals">Звери<span>Медведи, коровы, свиньи</span></a>
+              <a href="#night">Ночь<span>Факелы и огонь</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Добыть</p>
+              <a href="#chests">Сундуки<span>63 тайника на карте</span></a>
+              <a href="#fishing">Рыбалка<span>Удочка из палок и волокна</span></a>
+              <a href="#do">Ремесло<span>Топор, копьё, одежда</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="#world">
+              <div class="panel"><img class="frame__img" src="img/biomes-960.jpg" alt="Пустыня, лес и снежные горы рядом на одной карте" loading="lazy"></div>
+              <span class="t-card">Четыре биома</span>
+              <span class="t-small muted">Лес, снег, пустыня и горы</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#world">Мир</a></div>
+      <div class="nav__item"><a class="nav__link" href="#controls">Управление</a></div>
+      <div class="nav__item"><a class="nav__link" href="#contact">Связь</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://www.roblox.com/games/88449422082583/Wildbound" rel="noopener">Играть в Roblox</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Меню">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+    <img class="hero__bg" src="img/biomes.jpg" alt="Игрок на тропе между пустыней, хвойным лесом и снежными горами" style="--ly-pos: 50% 60%; --ly-pos-phone: 52% 60%" fetchpriority="high">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Wildbound: выживание в Roblox</h1>
+        <p class="hero__lead">Четыре биома, около 300 зверей и 63 сундука. Руби лес, разводи костёр и лови рыбу, пока голод и медведи не добрались до тебя.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="https://www.roblox.com/games/88449422082583/Wildbound" rel="noopener">Играть в Roblox<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#survive">Узнать механики</a></div>
+      </div>
+      <dl class="hero__facts">
+        <div><dt>Биомы</dt><dd>Лес, снег, пустыня, горы</dd></div>
+        <div><dt>Сундуки</dt><dd>63 на карте</dd></div>
+        <div><dt>Звери</dt><dd>Около 300</dd></div>
+        <div><dt>Прогресс</dt><dd>Сохраняется</dd></div>
+      </dl>
+    </div></div>
+  </section>
+
+  <section class="section" id="survive" aria-labelledby="survive-h">
+    <div class="wrap grid fill">
+      <div class="span-5 split-col">
+        <div class="section-head">
+          <h2 id="survive-h">Пять шкал выживания</h2>
+          <p>Следи за ними в углу экрана. Если любая упадёт до нуля, здоровье начнёт таять.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Голод</span><p>Жареное мясо и рыба сытнее сырых. Сырое мясо травит в 40% случаев.</p></li>
+          <li><span class="rows__name">Жажда</span><p>Пей из рек и озёр, а при беге она уходит быстрее.</p></li>
+          <li><span class="rows__name">Тепло</span><p>В снегах и под дождём холодно. Грейся у костра и носи мех.</p></li>
+          <li><span class="rows__name">Выносливость</span><p>Бег с Shift тратит её, а отдых возвращает через секунду.</p></li>
+          <li><span class="rows__name">Сырость</span><p>Мокрая одежда почти не греет, и так можно простудиться.</p></li>
+        </ul>
+      </div>
+      <div class="view3d frame--fill span-7 start-6" data-3d="camp" role="img" aria-label="Костёр с топором и соснами на маленьком острове, огонь горит"></div>
+    </div>
+  </section>
+
+  <section class="section" id="world" aria-labelledby="world-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="world-h">Четыре биома и своя погода</h2>
+        <p>Карта собрана из леса, снегов, пустыни и гор. Погода меняется сама и в каждом биоме своя.</p>
+      </div>
+      <div class="grid world-grid">
+        <ul class="rows span-5">
+          <li><span class="rows__name">Лес</span><p>Дождь мочит одежду и холодит на 2 °C. Тут больше всего деревьев.</p></li>
+          <li><span class="rows__name">Снег</span><p>Снегопад, белые медведи и снежные хижины.</p></li>
+          <li><span class="rows__name">Пустыня</span><p>Пыльные бури, кактусы и руины с сундуками.</p></li>
+          <li><span class="rows__name">Горы</span><p>Туман, крутые склоны и пещеры с кристаллами.</p></li>
+        </ul>
+        <div class="world-photo span-7 start-6"><img src="img/ridge.jpg" alt="Вид с холма на реку, хвойный лес и снежные горы на закате" loading="lazy" width="1920" height="750"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="do" aria-labelledby="do-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="do-h">Чем заняться в Wildbound</h2>
+      </div>
+      <div class="grid shots">
+        <article class="card card--open span-4">
+          <div class="panel panel--top"><img class="frame__img" src="img/craft-960.jpg" alt="Игрок с топором у поленницы и кострища в лесу" loading="lazy"></div>
+          <h3>Рубить лес</h3>
+          <p>Топором валишь сосны. Брёвна и палки идут на костёр и ремесло.</p>
+        </article>
+        <article class="card card--open span-4">
+          <div class="panel panel--top"><img class="frame__img" src="img/village-960.jpg" alt="Заснеженная деревня с церковью, амбаром и брошенной машиной" loading="lazy"></div>
+          <h3>Обыскать деревню</h3>
+          <p>В магазине, амбаре, церкви и домах прячутся сундуки.</p>
+        </article>
+        <article class="card card--open span-4">
+          <div class="panel panel--top"><img class="frame__img" src="img/cold-960.jpg" alt="Игрок в шапке и куртке мёрзнет в метель среди заснеженных елей" loading="lazy"></div>
+          <h3>Одеться потеплее</h3>
+          <p>Шапка и шуба из меха, сапоги из кожи. Без них в снегах долго не протянуть.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="animals" aria-labelledby="animals-h">
+    <div class="wrap grid fill">
+      <div class="span-5 split-col">
+        <div class="section-head">
+          <h2 id="animals-h">Звери, от кур до медведей</h2>
+          <p>Около 300 животных бродят по карте. Мирные убегают, хищники нападают сами.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Медведь</span><span class="rows__value">мясо, мех</span><p>Замечает тебя с 18 стадов, ночью с 30, даже со спины. Убежать можно только бегом.</p></li>
+          <li><span class="rows__name">Белый медведь</span><span class="rows__value">мясо, мех</span><p>Живёт в снегах, рядом со снежными хижинами.</p></li>
+          <li><span class="rows__name">Корова</span><span class="rows__value">говядина, кожа</span><p>Из кожи шьют сапоги.</p></li>
+          <li><span class="rows__name">Свинья и курица</span><span class="rows__value">мясо</span><p>Лёгкая добыча на первый день.</p></li>
+        </ul>
+      </div>
+      <div class="view3d frame--fill span-7 start-6" data-3d="bear" role="img" aria-label="Бурый медведь идёт и поворачивает голову"></div>
+    </div>
+  </section>
+
+  <section class="section statement" id="night" data-moment="giant-type-pass" data-moment-opts='{"image": "img/night.jpg", "travel": 60, "focusY": 55}' aria-labelledby="night-h">
+    <div class="wrap">
+      <h2 class="mo-gt__type" id="night-h">Переживи<br>ночь</h2>
+      <div class="mo-gt__row"><p>Когда солнце садится, холодает, а медведи видят дальше. Разведи костёр до темноты: он греет и жарит еду.</p><a class="link" href="#survive">Как устроено выживание</a></div>
+    </div>
+  </section>
+
+  <section class="section" id="chests" aria-labelledby="chests-h">
+    <div class="wrap grid">
+      <div class="span-5 split-col">
+        <div class="section-head">
+          <h2 id="chests-h">63 сундука с добычей</h2>
+          <p>Подойди и удержи E. Что не влезло в рюкзак, останется внутри. Пустой сундук наполняется снова через 8–12 минут.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Хижины и деревня</span><span class="rows__value">тут бывает удочка</span><p>Хижины, снежные домики, магазин, амбар, церковь, дома и вышка.</p></li>
+          <li><span class="rows__name">Пещеры</span><span class="rows__value">10 сундуков</span><p>Глубоко внутри, рядом с кристаллами.</p></li>
+          <li><span class="rows__name">Дикая природа</span><span class="rows__value">30 сундуков</span><p>Спрятаны в лесу, снегах, пустыне и горах, далеко от домов.</p></li>
+          <li><span class="rows__name">Руины пустыни</span><span class="rows__value">свой лут</span><p>У каждого биома свой набор находок.</p></li>
+        </ul>
+      </div>
+      <button class="view3d span-7 start-6" type="button" data-3d="chest" aria-label="Деревянный сундук с железными полосами. Нажми, чтобы открыть крышку" aria-pressed="false"></button>
+    </div>
+  </section>
+
+  <section class="section" id="fishing" aria-labelledby="fishing-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="fishing-h">Рыбалка у любой воды</h2>
+      </div>
+      <div class="grid fish-grid">
+        <ol class="rows steps span-5">
+          <li><span class="rows__name">Сделай удочку</span><span class="rows__value">3 палки + 4 волокна</span><p>Волокно дают кусты и кактусы.</p></li>
+          <li><span class="rows__name">Закинь у воды</span><p>Встань лицом к реке или озеру и нажми удар.</p></li>
+          <li><span class="rows__name">Жди поклёвку</span><span class="rows__value">4–11 с</span><p>Поплавок нырнёт, и на экране появится «Клюёт!».</p></li>
+          <li><span class="rows__name">Подсекай</span><span class="rows__value">1,4 с</span><p>Рано дёрнешь — рыба испугается, поздно — сорвётся.</p></li>
+          <li><span class="rows__name">Пожарь на костре</span><p>Жареная рыба сытнее сырой в три с лишним раза.</p></li>
+        </ol>
+        <div class="view3d span-7 start-6" data-3d="fish" role="img" aria-label="Удочка, на леске качается пойманная рыба"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="controls" aria-labelledby="controls-h">
+    <div class="wrap grid fill">
+      <div class="span-5 split-col">
+        <div class="section-head">
+          <h2 id="controls-h">Управление</h2>
+          <p>Играй на компьютере, телефоне или планшете. Прогресс сохраняется, когда выходишь.</p>
+        </div>
+        <ul class="rows keys">
+          <li><span class="rows__name"><kbd>Клик</kbd></span><p>Удар, рубка, заброс удочки. На телефоне для этого есть кнопка на экране.</p></li>
+          <li><span class="rows__name"><kbd>Shift</kbd></span><p>Бег. На телефоне и геймпаде включается нажатием.</p></li>
+          <li><span class="rows__name"><kbd>E</kbd></span><p>Удержи, чтобы открыть сундук или подкинуть дров в костёр.</p></li>
+          <li><span class="rows__name"><kbd>R</kbd></span><p>Удержи у горящего костра, чтобы пожарить еду.</p></li>
+          <li><span class="rows__name">Рюкзак</span><p>6 ячеек на панели и ещё 18 внутри. Вещи перетаскиваются мышкой или пальцем.</p></li>
+        </ul>
+      </div>
+      <div class="view3d span-7 start-6" data-3d="axe" role="img" aria-label="Топор воткнут в пень, вокруг лежат щепки"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Заходи в Wildbound</h2><p class="t-lead">Бесплатно в Roblox, на компьютере и телефоне.</p></div>
+        <a class="btn btn--primary" href="https://www.roblox.com/games/88449422082583/Wildbound" rel="noopener">Играть в Roblox<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Wildbound</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top">Wildbound</a>
+          <p class="footer__lede">Игра на выживание в дикой природе для Roblox. Нашёл баг или есть идея? Пиши в Telegram.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Механики</h3><ul><li><a href="#survive">Выживание</a></li><li><a href="#animals">Звери</a></li><li><a href="#chests">Сундуки</a></li><li><a href="#fishing">Рыбалка</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Игра</h3><ul><li><a href="#world">Мир</a></li><li><a href="#do">Занятия</a></li><li><a href="#controls">Управление</a></li></ul></div>
+        <div class="span-4 footer__col tg"><h3>Связь в Telegram</h3><ul>
+          <li><a class="tg__link" href="https://t.me/poyeuwu" rel="noopener"><svg class="ic ic-svg ic-24" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>@poyeuwu</a></li>
+        </ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Wildbound. Roblox является товарным знаком Roblox Corporation.</span>
+        <span>3D-модели сделаны в Blender, движок three.js (MIT)</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>for(const el of document.querySelectorAll("[data-moment-opts]")){const o=JSON.parse(el.dataset.momentOpts);if(o.image){o.image=new URL(o.image,document.baseURI).href;el.dataset.momentOpts=JSON.stringify(o)}}</script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="js/scenes.js"></script>
+</body>
+</html>
