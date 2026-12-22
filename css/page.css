@@ -35,12 +35,12 @@
 /* no WebGL: the Blender still of the same model */
 .view3d[data-3d-error] { background-size: contain; background-repeat: no-repeat; background-position: 50% 60%; }
 .view3d[data-3d="camp"][data-3d-error]  { background-image: url(../img/still-camp.png),  linear-gradient(180deg, #3c2f1f, #2f2517); }
-.view3d[data-3d="bear"][data-3d-error]  { background-image: url(../img/still-bear.png),  linear-gradient(180deg, #33402f, #26301f); }
+.view3d[data-3d="bear"][data-3d-error]  { background-image: url(../img/still-bear.webp),  linear-gradient(180deg, #33402f, #26301f); }
 .view3d[data-3d="chest"][data-3d-error] { background-image: url(../img/still-chest.png), linear-gradient(180deg, #43321f, #2f2416); }
 .view3d.scene3d[data-3d-error] { background-repeat: no-repeat; background-position: 94% 45%; background-size: 50% auto; }
 .scene3d[data-3d="world"][data-3d-error] { background-image: url(../img/still-world.webp); }
 .scene3d[data-3d="build"][data-3d-error] { background-image: url(../img/still-build.webp); }
-.scene3d[data-3d="bear"][data-3d-error] { background-image: url(../img/still-bear.png); }
+.scene3d[data-3d="bear"][data-3d-error] { background-image: url(../img/still-bear.webp); }
 .view3d.scene3d[data-3d="fish"][data-3d-error] { background-image: url(../img/still-fish.png); background-size: 44% auto; }
 .piece canvas[data-empty] { display: none; }
 @media (max-width: 1023px) { .view3d.scene3d[data-3d-error] { background-position: 50% 50%; background-size: contain; } }

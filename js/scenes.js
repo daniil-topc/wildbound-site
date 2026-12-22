@@ -4,8 +4,10 @@
 import * as THREE from './vendor/three.module.js';
 import { GLTFLoader } from './vendor/loaders/GLTFLoader.js';
 import { PLAN, PIECES } from './house-plan.js';
+import { growFur } from './fur.js?v=3';
 
 const els = [...document.querySelectorAll('[data-3d]')];
+const wide = matchMedia('(min-width: 1024px)');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const DPR = Math.min(window.devicePixelRatio || 1, 1.75);
 const loader = new GLTFLoader();
@@ -176,43 +178,87 @@ const builders = {
 
   async bear(v) {
     const { scene } = v;
-    lights(scene, { key: 0xfff0d8, keyI: 3.0, sky: 0xf3f6ea, ground: 0x3a3020, hemi: 1.1, rim: 0xd8ecff, rimI: 1.6, shadow: 3 });
+    lights(scene, { key: 0xfff0d8, keyI: 3.0, sky: 0xf3f6ea, ground: 0x75664e, hemi: 1.6, rim: 0xd8ecff, rimI: 1.6, shadow: 3 });
     floor(scene, 3, 0.42);
-    const bear = shadows(await model('bear'));
+    // loaded on its own: a cloned skinned mesh would still follow the first copy's bones
+    const bear = shadows((await loader.loadAsync('models/bear.glb?v=5')).scene);
     const rig = new THREE.Group();
     rig.add(bear);
     scene.add(rig);
-    // the bear is skinned: swing its bones about the bear's own axes
     bear.updateMatrixWorld(true);
+    let skin;
+    bear.traverse((o) => { if (o.isSkinnedMesh) { o.frustumCulled = false; if (o.geometry.attributes._len) skin = o; } });
+    let layers = wide.matches ? 30 : 18;
+    const fur = growFur(skin, { layers });
+
+    // bones turn about the bear's own axes
     const bones = {};
-    for (const n of ['Spine', 'Head', 'LegFL', 'LegFR', 'LegBL', 'LegBR']) {
-      const b = find(bear, n);
-      if (!b) continue;
+    const at = (n) => find(bear, n).getWorldPosition(new THREE.Vector3());
+    bear.traverse((b) => {
+      if (!b.isBone) return;
       const inv = b.getWorldQuaternion(new THREE.Quaternion()).invert();
-      bones[n] = { b, q0: b.quaternion.clone(), x: new THREE.Vector3(1, 0, 0).applyQuaternion(inv), y: new THREE.Vector3(0, 1, 0).applyQuaternion(inv), z: new THREE.Vector3(0, 0, 1).applyQuaternion(inv) };
-    }
+      bones[b.name] = { b, q0: b.quaternion.clone(), x: new THREE.Vector3(1, 0, 0).applyQuaternion(inv), y: new THREE.Vector3(0, 1, 0).applyQuaternion(inv), z: new THREE.Vector3(0, 0, 1).applyQuaternion(inv) };
+    });
     const q = new THREE.Quaternion(), q2 = new THREE.Quaternion();
     const pose = (n, ax, a, ax2, a2) => {
       const o = bones[n];
-      if (!o) return;
       o.b.quaternion.copy(o.q0).multiply(q.setFromAxisAngle(o[ax], a));
       if (ax2) o.b.quaternion.multiply(q2.setFromAxisAngle(o[ax2], a2));
     };
-    let yaw = 0;
-    v.camera.position.set(3.15, 1.5, 4.0);
-    v.target = new THREE.Vector3(0, 0.72, -0.1);
-    v.fov = 32;
+    // a bear's walk: hind foot, then the front foot of the same side; the standing foot stays on the ground
+    const legs = [['BL', 0], ['FL', 0.25], ['BR', 0.5], ['FR', 0.75]].map(([n, phase]) => {
+      const h = at('Leg' + n), k = at('Shin' + n), a = at('Paw' + n);
+      return { n, phase, h, a, foot: n[0] === 'F' ? 0.2 : 0.3, l1: Math.hypot(k.y - h.y, k.z - h.z), l2: Math.hypot(a.y - k.y, a.z - k.z),
+        t1: Math.atan2(k.y - h.y, k.z - h.z), t2: Math.atan2(a.y - k.y, a.z - k.z), bend: n[0] === 'F' ? -1 : 1 };
+    });
+    const STEP = 0.16, STAND = 0.64;
+    function step(leg, w, drop) {
+      const p = (w + leg.phase) % 1;
+      let z, lift = 0, tilt = 0;
+      if (p < STAND) {
+        const u = p / STAND;
+        z = STEP * (1 - 2 * u);
+        tilt = Math.max(0, (u - 0.78) / 0.22) ** 2 * 0.42;
+      } else {
+        const u = (p - STAND) / (1 - STAND), e = u * u * (3 - 2 * u);
+        z = STEP * (2 * e - 1);
+        tilt = 0.42 * (1 - u) ** 2 + Math.sin(Math.PI * u) * 0.22;
+        lift = Math.sin(Math.PI * u) * 0.055;
+      }
+      lift += leg.foot * Math.sin(tilt);   // the heel rises, the toes stay on the ground
+      const dy = leg.a.y + lift + drop - leg.h.y, dz = leg.a.z + z - leg.h.z;
+      const d = Math.min(Math.hypot(dy, dz), (leg.l1 + leg.l2) * 0.998);
+      const dir = Math.atan2(dy, dz);
+      const c1 = Math.acos(Math.max(-1, Math.min(1, (leg.l1 ** 2 + d * d - leg.l2 ** 2) / (2 * leg.l1 * d))));
+      const c2 = Math.acos(Math.max(-1, Math.min(1, (leg.l2 ** 2 + d * d - leg.l1 ** 2) / (2 * leg.l2 * d))));
+      const a1 = leg.t1 - (dir + leg.bend * c1), a2 = leg.t2 - (dir - leg.bend * c2);
+      const turn = (x) => Math.atan2(Math.sin(x), Math.cos(x));
+      pose('Leg' + leg.n, 'x', turn(a1));
+      pose('Shin' + leg.n, 'x', turn(a2 - a1));
+      pose('Paw' + leg.n, 'x', turn(tilt - a2));
+    }
+    let yaw = 0, nod = 0, slow = 0, seen = 0, last = 0;
+    v.camera.position.set(3.1, 1.35, 3.9);
+    v.target = new THREE.Vector3(0, 0.66, 0.1);
+    v.fov = wide.matches ? 34 : 23;
     v.update = (t) => {
-      const w = t * 3.2;
-      pose('LegFL', 'x', Math.sin(w) * 0.32);
-      pose('LegBR', 'x', Math.sin(w) * 0.3);
-      pose('LegFR', 'x', Math.sin(w + Math.PI) * 0.32);
-      pose('LegBL', 'x', Math.sin(w + Math.PI) * 0.3);
-      pose('Spine', 'z', Math.sin(w) * 0.03);
-      yaw = ease(yaw, v.px * 0.6, 0.08);
-      pose('Head', 'y', yaw, 'x', Math.sin(w * 2) * 0.04 - v.py * 0.15);
-      bear.position.y = Math.abs(Math.sin(w)) * 0.025;
-      rig.rotation.y = 0.6 + Math.sin(t * 0.22) * 0.3 + v.spin;
+      const w = t * 0.62, s = Math.PI * 2 * w;
+      const drop = 0.022 + 0.010 * Math.cos(s * 2);
+      bear.position.y = -drop;
+      for (const l of legs) step(l, w, drop);
+      pose('Spine', 'y', Math.sin(s) * 0.035, 'z', Math.sin(s + 1.2) * 0.025);
+      yaw = ease(yaw, v.px * 0.55, 0.08);
+      nod = ease(nod, v.py * 0.14, 0.08);
+      pose('Neck', 'y', yaw * 0.45, 'x', Math.sin(s * 2 + 0.6) * 0.03 + 0.05 + nod * 0.5);
+      pose('Head', 'y', yaw * 0.55 - Math.sin(s) * 0.03, 'x', Math.sin(s * 2) * 0.025 + nod);
+      rig.rotation.y = 0.28 + Math.sin(t * 0.22 + 0.4) * 0.34 + v.spin;
+      // a slow graphics card gets fewer fur layers
+      const now = performance.now(), gap = now - last;
+      last = now;
+      if (!v.paused && gap < 250 && ++seen > 30) {   // longer gaps are a hidden tab, not a slow card
+        slow = seen === 31 ? gap : ease(slow, gap, 0.04);
+        if (seen > 110 && slow > 36 && layers > 12) { layers = layers > 20 ? 20 : 12; fur.setLayers(layers); seen = 0; }
+      }
     };
   },
 
@@ -546,7 +592,6 @@ function start() {
   const clock = new THREE.Clock();
   let raf = 0;
 
-  const wide = matchMedia('(min-width: 1024px)');
   for (const el of els) {
     const kind = el.dataset['3d'];
     if (!builders[kind]) continue;
@@ -607,7 +652,8 @@ function start() {
   function size() {
     let mw = 1, mh = 1;
     for (const v of views) {
-      const d = v.stage && wide.matches ? Math.min(DPR, 1.35) : DPR;
+      let d = v.stage && wide.matches ? Math.min(DPR, 1.35) : DPR;
+      if (v.kind === 'bear') d = Math.max(d, wide.matches ? 1.35 : 1.75);   // fine fur needs more pixels
       const w = Math.max(1, Math.round(v.el.clientWidth * d)), h = Math.max(1, Math.round(v.el.clientHeight * d));
       if (w !== v.w || h !== v.h) { v.w = w; v.h = h; v.canvas.width = w; v.canvas.height = h; }
       mw = Math.max(mw, w); mh = Math.max(mh, h);
