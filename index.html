@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="ru" data-type="software" data-radius="soft" data-ground="sand" data-buttons="block" data-motion>
+<html lang="ru" data-type="software" data-radius="soft" data-ground="sand" data-buttons="solid" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wildbound: выживание в дикой природе в Roblox</title>
-<meta name="description" content="Wildbound: игра на выживание в Roblox: четыре биома, голод, жажда и холод, медведи, 63 сундука с добычей и рыбалка у реки.">
+<meta name="description" content="Wildbound: игра на выживание в Roblox: построй свой дом, разведи костёр, лови рыбу и берегись медведей. Четыре биома и 63 сундука.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Wildbound: выживание в дикой природе в Roblox">
-<meta property="og:description" content="Четыре биома, медведи, сундуки и рыбалка. Разведи костёр и переживи ночь.">
+<meta property="og:description" content="Построй дом, разведи костёр и переживи ночь. Четыре биома, медведи, сундуки и рыбалка.">
 <meta property="og:image" content="https://daniil-topc.github.io/wildbound-site/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png" type="image/png">
@@ -28,7 +28,7 @@
 <style>
 :root {
   --p-bg: #2b2216; --p-surface: #382d1e; --p-ink: #e4e2da; --p-muted: #a39a8b;
-  --p-accent: #bda38b; --p-accent-ink: #2b2216; --p-action: #bda38b; --p-action-ink: #2b2216;
+  --p-accent: #f2a24b; --p-accent-ink: #2b2216; --p-action: #f2a24b; --p-action-ink: #2b2216;
   --p-inv-bg: #bda38b; --p-inv-surface: #af9781; --p-inv-ink: #111111; --p-inv-muted: #36312c;
   --p-inv-accent: #111111; --p-inv-accent-ink: #bda38b; --p-inv-action: #111111; --p-inv-action-ink: #bda38b;
   --font-display: "Unbounded", system-ui, sans-serif;
@@ -40,22 +40,19 @@
   --ly-scale: 0.86;
 }
 </style>
-<link rel="stylesheet" href="css/page.css">
+<link rel="stylesheet" href="css/page.css?v=3">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/giant-type-pass/moment.js">
 </head>
 <body>
 <!-- type: software (site-kind gaming)
      deal: hero photo, nav nav-mega, close close-word, footer footer-statement, rhythm space, buttons block, mark wordmark,
            palette walnut-tan (the first, blue-black-cornflower, clashed with the warm sunset and campfire light of the
            game's own art and its cream-and-brown logo), type Unbounded / Onest (see the head), grounds none
-     moments: giant-type-pass in #night
-     3D: the game's objects modelled in Blender (site/blender/make_models.py), drawn by one shared WebGL context
-         (js/scenes.js): the camp in #survive, the bear in #animals, the chest in #chests, the rod and fish in #fishing -->
+     3D (js/scenes.js, one shared WebGL context; models from site/blender): the camp in #survive, the biome islands in
+         #world, the house in #build, the bear in #animals, the chest in #chests, the lake in #fishing, the axe in #controls
+     playable (js/play.js): the gauges, the biome switch, the house, the torch light in #night, the fishing game -->
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">К содержанию</a>
@@ -68,6 +65,7 @@
             <div class="menu-col span-3">
               <p class="t-label">Выжить</p>
               <a href="#survive">Голод, жажда и холод<span>Пять шкал и костёр</span></a>
+              <a href="#build">Свой дом<span>Стены, крыша и сундук</span></a>
               <a href="#animals">Звери<span>Медведи, коровы, свиньи</span></a>
               <a href="#night">Ночь<span>Факелы и огонь</span></a>
             </div>
@@ -78,7 +76,7 @@
               <a href="#do">Ремесло<span>Топор, копьё, одежда</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="#world">
-              <div class="panel"><img class="frame__img" src="img/biomes-960.jpg" alt="Пустыня, лес и снежные горы рядом на одной карте" loading="lazy"></div>
+              <div class="panel"><img class="frame__img" src="img/biomes-960.jpg" alt="Пустыня, лес и снежные горы рядом на одной карте" loading="lazy" width="960" height="540"></div>
               <span class="t-card">Четыре биома</span>
               <span class="t-small muted">Лес, снег, пустыня и горы</span>
             </a>
@@ -86,6 +84,7 @@
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="#world">Мир</a></div>
+      <div class="nav__item"><a class="nav__link" href="#build">Стройка</a></div>
       <div class="nav__item"><a class="nav__link" href="#controls">Управление</a></div>
       <div class="nav__item"><a class="nav__link" href="#contact">Связь</a></div>
     </nav>
@@ -99,19 +98,19 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
-    <img class="hero__bg" src="img/biomes.jpg" alt="Игрок на тропе между пустыней, хвойным лесом и снежными горами" style="--ly-pos: 50% 60%; --ly-pos-phone: 52% 60%" fetchpriority="high">
+  <section class="hero hero--photo" data-enter data-box="none" data-tone="dark" data-calm="left" aria-labelledby="hero-h">
+    <img class="hero__bg" src="img/biomes.jpg" srcset="img/biomes-960.jpg 960w, img/biomes.jpg 1920w" sizes="100vw" alt="Игрок на тропе между пустыней, хвойным лесом и снежными горами" style="--ly-pos: 50% 60%; --ly-pos-phone: 52% 60%" fetchpriority="high" width="1920" height="1080">
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
         <h1 id="hero-h">Wildbound: выживание в Roblox</h1>
-        <p class="hero__lead">Четыре биома, около 300 зверей и 63 сундука. Руби лес, разводи костёр и лови рыбу, пока голод и медведи не добрались до тебя.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="https://www.roblox.com/games/88449422082583/Wildbound" rel="noopener">Играть в Roblox<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#survive">Узнать механики</a></div>
+        <p class="hero__lead">Построй дом, разведи костёр и обыщи 63 сундука, пока голод, холод и медведи не добрались до тебя.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="https://www.roblox.com/games/88449422082583/Wildbound" rel="noopener">Играть в Roblox<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#build">Построить дом</a></div>
       </div>
       <dl class="hero__facts">
         <div><dt>Биомы</dt><dd>Лес, снег, пустыня, горы</dd></div>
         <div><dt>Сундуки</dt><dd>63 на карте</dd></div>
         <div><dt>Звери</dt><dd>Около 300</dd></div>
-        <div><dt>Прогресс</dt><dd>Сохраняется</dd></div>
+        <div><dt>Дом и вещи</dt><dd>Сохраняются</dd></div>
       </dl>
     </div></div>
   </section>
@@ -121,34 +120,94 @@
       <div class="span-5 split-col">
         <div class="section-head">
           <h2 id="survive-h">Пять шкал выживания</h2>
-          <p>Следи за ними в углу экрана. Если любая упадёт до нуля, здоровье начнёт таять.</p>
+          <p>Нажимай кнопки и смотри, что меняется. Если еда, вода или тепло упадут до нуля, здоровье начнёт таять.</p>
         </div>
-        <ul class="rows">
-          <li><span class="rows__name">Голод</span><p>Жареное мясо и рыба сытнее сырых. Сырое мясо травит в 40% случаев.</p></li>
-          <li><span class="rows__name">Жажда</span><p>Пей из рек и озёр, а при беге она уходит быстрее.</p></li>
-          <li><span class="rows__name">Тепло</span><p>В снегах и под дождём холодно. Грейся у костра и носи мех.</p></li>
-          <li><span class="rows__name">Выносливость</span><p>Бег с Shift тратит её, а отдых возвращает через секунду.</p></li>
-          <li><span class="rows__name">Сырость</span><p>Мокрая одежда почти не греет, и так можно простудиться.</p></li>
+        <ul class="rows gauges">
+          <li data-gauge="food"><span class="rows__name">Голод</span><span class="gauge"><i style="--v:72"></i></span><output class="rows__value">72</output><p>Жареное сытнее сырого. Сырым мясом можно отравиться.</p></li>
+          <li data-gauge="water"><span class="rows__name">Жажда</span><span class="gauge"><i style="--v:64"></i></span><output class="rows__value">64</output><p>Пей из рек и озёр. От бега пить хочется сильнее.</p></li>
+          <li data-gauge="warm"><span class="rows__name">Тепло</span><span class="gauge"><i style="--v:80"></i></span><output class="rows__value">80</output><p>Грейся у костра и носи мех.</p></li>
+          <li data-gauge="stamina"><span class="rows__name">Выносливость</span><span class="gauge"><i style="--v:100"></i></span><output class="rows__value">100</output><p>Бег тратит её, отдых возвращает.</p></li>
+          <li data-gauge="wet"><span class="rows__name">Сырость</span><span class="gauge"><i style="--v:10"></i></span><output class="rows__value">10</output><p>Мокрая одежда почти не греет.</p></li>
         </ul>
+        <div class="acts" role="group" aria-label="Попробуй сам">
+          <button class="act" type="button" data-act="run">Бежать</button>
+          <button class="act" type="button" data-act="rain">Под дождь</button>
+          <button class="act" type="button" data-act="fire">К костру</button>
+          <button class="act" type="button" data-act="eat">Поесть</button>
+          <button class="act" type="button" data-act="drink">Попить</button>
+        </div>
       </div>
       <div class="view3d frame--fill span-7 start-6" data-3d="camp" role="img" aria-label="Костёр с топором и соснами на маленьком острове, огонь горит"></div>
     </div>
   </section>
 
-  <section class="section" id="world" aria-labelledby="world-h">
+  <section class="section stage-sec" id="world" data-biome="forest" aria-labelledby="world-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="world-h">Четыре биома и своя погода</h2>
-        <p>Карта собрана из леса, снегов, пустыни и гор. Погода меняется сама и в каждом биоме своя.</p>
+        <h2 id="world-h">Четыре биома, у каждого своя погода</h2>
       </div>
-      <div class="grid world-grid">
-        <ul class="rows span-5">
-          <li><span class="rows__name">Лес</span><p>Дождь мочит одежду и холодит на 2 °C. Тут больше всего деревьев.</p></li>
-          <li><span class="rows__name">Снег</span><p>Снегопад, белые медведи и снежные хижины.</p></li>
-          <li><span class="rows__name">Пустыня</span><p>Пыльные бури, кактусы и руины с сундуками.</p></li>
-          <li><span class="rows__name">Горы</span><p>Туман, крутые склоны и пещеры с кристаллами.</p></li>
-        </ul>
-        <div class="world-photo span-7 start-6"><img src="img/ridge.jpg" alt="Вид с холма на реку, хвойный лес и снежные горы на закате" loading="lazy" width="1920" height="750"></div>
+      <div class="view3d scene3d" data-3d="world" data-biome="forest" role="img" aria-label="Летающий остров с кусочком биома. Его можно крутить мышкой"></div>
+      <div class="stage-text">
+        <div class="seg" role="group" aria-label="Выбери биом">
+          <button class="act" type="button" data-biome-btn="forest" aria-pressed="true">Лес</button>
+          <button class="act" type="button" data-biome-btn="snow" aria-pressed="false">Снег</button>
+          <button class="act" type="button" data-biome-btn="desert" aria-pressed="false">Пустыня</button>
+          <button class="act" type="button" data-biome-btn="mountain" aria-pressed="false">Горы</button>
+        </div>
+        <div class="biome" data-biome-panel="forest">
+          <h3>Лес</h3>
+          <p>Тут больше всего деревьев, рядом река с рыбой. С этого удобно начать.</p>
+          <dl class="facts"><div><dt>Погода</dt><dd>Дождь мочит одежду, холоднее на 2 °C</dd></div><div><dt>Кого встретишь</dt><dd>Бурых медведей и коров</dd></div></dl>
+        </div>
+        <div class="biome" data-biome-panel="snow" hidden>
+          <h3>Снег</h3>
+          <p>Без меховой шапки и шубы долго не протянуть. Зато здесь стоят хижины и целая деревня.</p>
+          <dl class="facts"><div><dt>Погода</dt><dd>Снегопад</dd></div><div><dt>Кого встретишь</dt><dd>Белых медведей</dd></div></dl>
+        </div>
+        <div class="biome" data-biome-panel="desert" hidden>
+          <h3>Пустыня</h3>
+          <p>Жара, песок и старые руины. Волокно для удочки можно срезать с кактусов.</p>
+          <dl class="facts"><div><dt>Погода</dt><dd>Пыльная буря</dd></div><div><dt>Что искать</dt><dd>Сундуки в руинах</dd></div></dl>
+        </div>
+        <div class="biome" data-biome-panel="mountain" hidden>
+          <h3>Горы</h3>
+          <p>Крутые склоны и пещеры, где светятся кристаллы.</p>
+          <dl class="facts"><div><dt>Погода</dt><dd>Туман</dd></div><div><dt>Что искать</dt><dd>10 сундуков глубоко в пещерах</dd></div></dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section stage-sec" id="build" aria-labelledby="build-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="build-h">Построй дом</h2>
+        <p>Скрафти молоток из 2 брёвен и 2 палок и выбери деталь. Попробуй прямо здесь, цены как в игре.</p>
+      </div>
+      <div class="view3d scene3d" data-3d="build" role="img" aria-label="Площадка для дома на острове среди сосен"></div>
+      <dl class="facts stage-text build-facts">
+        <div><dt>Крыша</dt><dd>Укрывает от дождя</dd></div>
+        <div><dt>Стены</dt><dd>Медведь не заметит тебя сквозь них</dd></div>
+        <div><dt>Свой сундук</dt><dd>18 ячеек, открываешь только ты</dd></div>
+        <div><dt>Второй этаж</dt><dd>В игре есть ещё потолок и лестница</dd></div>
+      </dl>
+      <div class="build-ui">
+        <div class="build-top">
+          <p class="build-cost" aria-live="polite"><span data-build-msg>Ещё ничего не построено</span></p>
+          <div class="build-acts">
+            <button class="act" type="button" data-build="door" hidden>Открыть дверь</button>
+            <button class="act" type="button" data-build="clear">Разобрать</button>
+            <button class="act act--main" type="button" data-build="all">Построить всё</button>
+          </div>
+        </div>
+        <div class="build-bar" role="group" aria-label="Детали дома">
+          <button class="piece" type="button" data-piece-btn="Foundation"><canvas data-piece="Foundation" width="144" height="144" aria-hidden="true"></canvas><span class="piece__name">Фундамент</span><span class="piece__cost">4 бревна</span></button>
+          <button class="piece" type="button" data-piece-btn="Wall"><canvas data-piece="Wall" width="144" height="144" aria-hidden="true"></canvas><span class="piece__name">Стена</span><span class="piece__cost">3 бревна</span></button>
+          <button class="piece" type="button" data-piece-btn="Window"><canvas data-piece="Window" width="144" height="144" aria-hidden="true"></canvas><span class="piece__name">Окно</span><span class="piece__cost">3 бревна, 2 палки</span></button>
+          <button class="piece" type="button" data-piece-btn="Door"><canvas data-piece="Door" width="144" height="144" aria-hidden="true"></canvas><span class="piece__name">Дверь</span><span class="piece__cost">3 бревна, 3 палки</span></button>
+          <button class="piece" type="button" data-piece-btn="Roof"><canvas data-piece="Roof" width="144" height="144" aria-hidden="true"></canvas><span class="piece__name">Скат крыши</span><span class="piece__cost">3 бревна, 2 палки</span></button>
+          <button class="piece" type="button" data-piece-btn="Chest"><canvas data-piece="Chest" width="144" height="144" aria-hidden="true"></canvas><span class="piece__name">Сундук</span><span class="piece__cost">4 бревна, 2 палки</span></button>
+        </div>
       </div>
     </div>
   </section>
@@ -156,56 +215,64 @@
   <section class="section" id="do" aria-labelledby="do-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="do-h">Чем заняться в Wildbound</h2>
+        <h2 id="do-h">Добыча и ремесло</h2>
       </div>
-      <div class="grid shots">
-        <article class="card card--open span-4">
-          <div class="panel panel--top"><img class="frame__img" src="img/craft-960.jpg" alt="Игрок с топором у поленницы и кострища в лесу" loading="lazy"></div>
+      <div class="grid craft-grid fill">
+        <article class="card card--open craft-big">
+          <div class="panel panel--top"><img class="frame__img" src="img/craft-960.jpg" alt="Игрок с топором у поленницы и кострища в лесу" loading="lazy" width="960" height="540"></div>
           <h3>Рубить лес</h3>
-          <p>Топором валишь сосны. Брёвна и палки идут на костёр и ремесло.</p>
+          <p>Топором валишь сосны. Брёвна и палки идут на костёр, дом и почти все вещи.</p>
         </article>
-        <article class="card card--open span-4">
-          <div class="panel panel--top"><img class="frame__img" src="img/village-960.jpg" alt="Заснеженная деревня с церковью, амбаром и брошенной машиной" loading="lazy"></div>
-          <h3>Обыскать деревню</h3>
-          <p>В магазине, амбаре, церкви и домах прячутся сундуки.</p>
-        </article>
-        <article class="card card--open span-4">
-          <div class="panel panel--top"><img class="frame__img" src="img/cold-960.jpg" alt="Игрок в шапке и куртке мёрзнет в метель среди заснеженных елей" loading="lazy"></div>
-          <h3>Одеться потеплее</h3>
-          <p>Шапка и шуба из меха, сапоги из кожи. Без них в снегах долго не протянуть.</p>
-        </article>
+        <div class="craft-small">
+          <article class="card card--open">
+            <div class="panel panel--top"><img class="frame__img" src="img/village-960.jpg" alt="Заснеженная деревня с церковью, амбаром и брошенной машиной" loading="lazy" width="960" height="540"></div>
+            <h3>Обыскать деревню</h3>
+          </article>
+          <article class="card card--open">
+            <div class="panel panel--top"><img class="frame__img" src="img/cold-960.jpg" alt="Игрок в шапке и куртке мёрзнет в метель среди заснеженных елей" loading="lazy" width="960" height="540"></div>
+            <h3>Одеться потеплее</h3>
+          </article>
+        </div>
+        <div class="craft-list">
+          <h3>Что нужно для вещей</h3>
+          <ul class="rows"><li><span class="rows__name">Топор</span><span class="rows__value">3 бревна, 2 палки</span></li><li><span class="rows__name">Костёр</span><span class="rows__value">4 бревна, 3 палки</span></li><li><span class="rows__name">Копьё</span><span class="rows__value">3 палки, 2 волокна</span></li><li><span class="rows__name">Два факела</span><span class="rows__value">палка, уголь</span></li><li><span class="rows__name">Удочка</span><span class="rows__value">3 палки, 4 волокна</span></li><li><span class="rows__name">Меховая шапка</span><span class="rows__value">2 меха</span></li><li><span class="rows__name">Шуба</span><span class="rows__value">3 меха, 2 кожи</span></li><li><span class="rows__name">Кожаные сапоги</span><span class="rows__value">3 кожи</span></li></ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="animals" aria-labelledby="animals-h">
-    <div class="wrap grid fill">
-      <div class="span-5 split-col">
-        <div class="section-head">
-          <h2 id="animals-h">Звери, от кур до медведей</h2>
-          <p>Около 300 животных бродят по карте. Мирные убегают, хищники нападают сами.</p>
-        </div>
+  <section class="section stage-sec" id="animals" aria-labelledby="animals-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="animals-h">Звери, от кур до медведей</h2>
+        <p>Около 300 животных бродят по карте. Мирные убегают, хищники нападают сами.</p>
+      </div>
+      <div class="view3d scene3d" data-3d="bear" role="img" aria-label="Бурый медведь идёт и поворачивает голову"></div>
+      <div class="stage-text">
         <ul class="rows">
-          <li><span class="rows__name">Медведь</span><span class="rows__value">мясо, мех</span><p>Замечает тебя с 18 стадов, ночью с 30, даже со спины. Убежать можно только бегом.</p></li>
+          <li><span class="rows__name">Медведь</span><span class="rows__value">мясо, мех</span><p>Замечает даже со спины, ночью дальше. Убежать можно только бегом или спрятаться в доме.</p></li>
           <li><span class="rows__name">Белый медведь</span><span class="rows__value">мясо, мех</span><p>Живёт в снегах, рядом со снежными хижинами.</p></li>
           <li><span class="rows__name">Корова</span><span class="rows__value">говядина, кожа</span><p>Из кожи шьют сапоги.</p></li>
           <li><span class="rows__name">Свинья и курица</span><span class="rows__value">мясо</span><p>Лёгкая добыча на первый день.</p></li>
         </ul>
       </div>
-      <div class="view3d frame--fill span-7 start-6" data-3d="bear" role="img" aria-label="Бурый медведь идёт и поворачивает голову"></div>
     </div>
   </section>
 
-  <section class="section statement" id="night" data-moment="giant-type-pass" data-moment-opts='{"image": "img/night.jpg", "travel": 60, "focusY": 55}' aria-labelledby="night-h">
+  <section class="section night" id="night" aria-labelledby="night-h">
+    <img class="night__dim" src="img/night.jpg" alt="Игрок с факелом идёт по ночной лесной дороге к костру" loading="lazy" width="1920" height="1080">
+    <img class="night__lit" src="img/night.jpg" alt="" aria-hidden="true" loading="lazy" width="1920" height="1080">
     <div class="wrap">
-      <h2 class="mo-gt__type" id="night-h">Переживи<br>ночь</h2>
-      <div class="mo-gt__row"><p>Когда солнце садится, холодает, а медведи видят дальше. Разведи костёр до темноты: он греет и жарит еду.</p><a class="link" href="#survive">Как устроено выживание</a></div>
+      <div class="night__text">
+        <h2 id="night-h">Переживи ночь</h2>
+        <p>Когда солнце садится, холодает, а медведи видят дальше. Возьми факел или разведи костёр до темноты.</p>
+      </div>
     </div>
   </section>
 
   <section class="section" id="chests" aria-labelledby="chests-h">
     <div class="wrap grid">
-      <div class="span-5 split-col">
+      <div class="flip-text split-col">
         <div class="section-head">
           <h2 id="chests-h">63 сундука с добычей</h2>
           <p>Подойди и удержи E. Что не влезло в рюкзак, останется внутри. Пустой сундук наполняется снова через 8–12 минут.</p>
@@ -217,24 +284,28 @@
           <li><span class="rows__name">Руины пустыни</span><span class="rows__value">свой лут</span><p>У каждого биома свой набор находок.</p></li>
         </ul>
       </div>
-      <button class="view3d span-7 start-6" type="button" data-3d="chest" aria-label="Деревянный сундук с железными полосами. Нажми, чтобы открыть крышку" aria-pressed="false"></button>
+      <button class="view3d flip-view" type="button" data-3d="chest" aria-label="Деревянный сундук с железными полосами. Нажми, чтобы открыть крышку" aria-pressed="false"></button>
     </div>
   </section>
 
-  <section class="section" id="fishing" aria-labelledby="fishing-h">
+  <section class="section stage-sec" id="fishing" aria-labelledby="fishing-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="fishing-h">Рыбалка у любой воды</h2>
       </div>
-      <div class="grid fish-grid">
-        <ol class="rows steps span-5">
-          <li><span class="rows__name">Сделай удочку</span><span class="rows__value">3 палки + 4 волокна</span><p>Волокно дают кусты и кактусы.</p></li>
-          <li><span class="rows__name">Закинь у воды</span><p>Встань лицом к реке или озеру и нажми удар.</p></li>
-          <li><span class="rows__name">Жди поклёвку</span><span class="rows__value">4–11 с</span><p>Поплавок нырнёт, и на экране появится «Клюёт!».</p></li>
-          <li><span class="rows__name">Подсекай</span><span class="rows__value">1,4 с</span><p>Рано дёрнешь — рыба испугается, поздно — сорвётся.</p></li>
-          <li><span class="rows__name">Пожарь на костре</span><p>Жареная рыба сытнее сырой в три с лишним раза.</p></li>
+      <div class="view3d scene3d" data-3d="fish" data-fish="caught" role="img" aria-label="Удочка над озером, на леске качается пойманная рыба"></div>
+      <div class="stage-text">
+        <ol class="rows steps">
+          <li data-step="1"><span class="rows__name">Сделай удочку</span><span class="rows__value">3 палки + 4 волокна</span><p>Волокно дают кусты и кактусы.</p></li>
+          <li data-step="2"><span class="rows__name">Закинь у воды</span><p>Встань лицом к реке или озеру и нажми удар.</p></li>
+          <li data-step="3"><span class="rows__name">Жди поклёвку</span><span class="rows__value">4–11 с</span><p>Поплавок нырнёт, и на экране появится «Клюёт!».</p></li>
+          <li data-step="4"><span class="rows__name">Подсекай</span><span class="rows__value">1,4 с</span><p>Дёрнешь рано, и рыба испугается. Опоздаешь, и она сорвётся.</p></li>
+          <li data-step="5"><span class="rows__name">Пожарь на костре</span><p>Жареная рыба сытнее сырой в три с лишним раза.</p></li>
         </ol>
-        <div class="view3d span-7 start-6" data-3d="fish" role="img" aria-label="Удочка, на леске качается пойманная рыба"></div>
+        <div class="fish-ui">
+          <button class="btn btn--primary" type="button" data-fish-btn>Закинуть удочку</button>
+          <p class="fish-msg" aria-live="assertive" data-fish-msg>Попробуй поймать рыбу прямо здесь</p>
+        </div>
       </div>
     </div>
   </section>
@@ -249,8 +320,9 @@
         <ul class="rows keys">
           <li><span class="rows__name"><kbd>Клик</kbd></span><p>Удар, рубка, заброс удочки. На телефоне для этого есть кнопка на экране.</p></li>
           <li><span class="rows__name"><kbd>Shift</kbd></span><p>Бег. На телефоне и геймпаде включается нажатием.</p></li>
-          <li><span class="rows__name"><kbd>E</kbd></span><p>Удержи, чтобы открыть сундук или подкинуть дров в костёр.</p></li>
-          <li><span class="rows__name"><kbd>R</kbd></span><p>Удержи у горящего костра, чтобы пожарить еду.</p></li>
+          <li><span class="rows__name"><kbd>E</kbd></span><p>Удержи, чтобы открыть сундук или подкинуть дров в костёр. Дверь открывается одним нажатием.</p></li>
+          <li><span class="rows__name"><kbd>R</kbd></span><p>Удержи у горящего костра, чтобы пожарить еду. С молотком в руке поворачивает деталь.</p></li>
+          <li><span class="rows__name"><kbd>Q</kbd></span><p>Следующая деталь дома, когда держишь молоток.</p></li>
           <li><span class="rows__name">Рюкзак</span><p>6 ячеек на панели и ещё 18 внутри. Вещи перетаскиваются мышкой или пальцем.</p></li>
         </ul>
       </div>
@@ -274,8 +346,8 @@
           <a class="nav__logo" href="#top">Wildbound</a>
           <p class="footer__lede">Игра на выживание в дикой природе для Roblox. Нашёл баг или есть идея? Пиши в Telegram.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Механики</h3><ul><li><a href="#survive">Выживание</a></li><li><a href="#animals">Звери</a></li><li><a href="#chests">Сундуки</a></li><li><a href="#fishing">Рыбалка</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Игра</h3><ul><li><a href="#world">Мир</a></li><li><a href="#do">Занятия</a></li><li><a href="#controls">Управление</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Механики</h3><ul><li><a href="#survive">Выживание</a></li><li><a href="#build">Строительство</a></li><li><a href="#animals">Звери</a></li><li><a href="#chests">Сундуки</a></li><li><a href="#fishing">Рыбалка</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Игра</h3><ul><li><a href="#world">Мир</a></li><li><a href="#do">Ремесло</a></li><li><a href="#controls">Управление</a></li></ul></div>
         <div class="span-4 footer__col tg"><h3>Связь в Telegram</h3><ul>
           <li><a class="tg__link" href="https://t.me/poyeuwu" rel="noopener"><svg class="ic ic-svg ic-24" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>@poyeuwu</a></li>
         </ul></div>
@@ -288,10 +360,10 @@
   </div>
 </footer>
 
-<script>for(const el of document.querySelectorAll("[data-moment-opts]")){const o=JSON.parse(el.dataset.momentOpts);if(o.image){o.image=new URL(o.image,document.baseURI).href;el.dataset.momentOpts=JSON.stringify(o)}}</script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="js/scenes.js"></script>
+<script type="module" src="js/play.js?v=2"></script>
+<script type="module" src="js/scenes.js?v=2"></script>
 </body>
 </html>

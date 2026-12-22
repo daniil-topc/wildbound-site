@@ -1,6 +1,6 @@
 # Wildbound — сайт игры
 
-Сайт про игру на выживание **Wildbound** в Roblox: биомы, звери, сундуки, рыбалка и управление.
+Сайт про игру на выживание **Wildbound** в Roblox: биомы, строительство дома, звери, сундуки, рыбалка и управление.
 
 Сайт: https://daniil-topc.github.io/wildbound-site/
 Игра: https://www.roblox.com/games/88449422082583/Wildbound
